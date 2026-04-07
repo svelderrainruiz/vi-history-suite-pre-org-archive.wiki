@@ -4,8 +4,8 @@ Use this only for the first successful run from your own fork.
 
 Use this page from a brand-new fork and a brand-new Codespace.
 
-Use it when you want the easiest first proof without installing software on
-your machine beyond what GitHub Codespaces provides.
+Use it when you want the fastest first-time path to review `lv_icon.vi` from
+your own fork without installing software outside GitHub Codespaces.
 
 This is the easiest fork-owner path because the product ships a helper command
 for `ni/labview-icon-editor`, and that repo contains the canonical sample VI:
@@ -29,6 +29,10 @@ checkbox so the fork keeps `develop`.
 If your fork only contains `main` and does not contain `develop`, delete that
 fork and create it again with `Copy the main branch only` cleared.
 
+This first-time page is intentionally atomic. If you missed that checkbox, do
+not repair the fork in place for this procedure; recreate the fork so it starts
+from the supported branch shape.
+
 ## Goal
 
 End with a generated VI History comparison report for `lv_icon.vi` from inside
@@ -45,8 +49,10 @@ your fork-owned Codespace session.
 4. In the Codespace options dialog:
    - branch: `develop`
    - machine type: `16-core`
+   - `16-core` is the supported first-time machine for this path
    - if `16-core` is unavailable on your account, choose the largest machine
-     GitHub offers you
+     GitHub offers you and treat it as best-effort instead of equivalent
+     support
    - click `Create codespace`
 5. GitHub opens Visual Studio Code in your browser.
 6. Wait for the message `Setting up remote connection: Building codespace` to
@@ -111,7 +117,9 @@ The second checkbox selection triggers comparison generation automatically.
 
 ## If Something Looks Wrong
 
-- rerun `npm run compile` in the `vi-history-suite` repo root
+- Codespaces already runs `npm ci` on create and `npm run compile` on start.
+  Only if Codespace setup was interrupted or the extension host looks stale,
+  rerun `npm run compile` in the `vi-history-suite` repo root
 - confirm you are working in the second browser tab opened through the port
   `6010` dialog after `F5`
 - confirm the opened folder is the cloned `labview-icon-editor` workspace, not

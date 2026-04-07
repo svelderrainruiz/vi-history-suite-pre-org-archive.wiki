@@ -6,6 +6,9 @@ Codespace created on your own fork of `vi-history-suite`.
 
 Use this page from a brand-new fork and a brand-new Codespace.
 
+This is the canonical first-time reference manual for the generic public-repo
+path.
+
 If you only want the easiest first proof on the canonical sample
 `resource/plugins/lv_icon.vi`, use
 [Fork Codespace Quickstart](Fork-Codespace-Quickstart) instead.
@@ -29,8 +32,10 @@ development host so you can right-click a tracked LabVIEW VI and choose
 4. In the Codespace options dialog:
    - branch: `develop`
    - machine type: `16-core`
+   - `16-core` is the supported first-time machine for this path
    - if `16-core` is unavailable on your account, choose the largest machine
-     GitHub offers you
+     GitHub offers you and treat it as best-effort instead of equivalent
+     support
 5. Click `Create codespace`.
 6. GitHub opens Visual Studio Code in your browser.
 7. Wait for `Setting up remote connection: Building codespace` to disappear.
@@ -46,6 +51,9 @@ npm run public:repo:clone
 
 Paste the public GitHub or GitLab repo URL when prompted.
 
+Only public `https://github.com/...` and `https://gitlab.com/...` repo URLs are
+supported.
+
 If you press `Esc`, the prompt stops and the command tells you to use the
 canonical helper-backed sample instead:
 
@@ -60,8 +68,9 @@ with your own public repo:
 npm run public:repo:clone -- --repo-url https://github.com/<owner>/<repo>.git
 ```
 
-If you need a specific branch, add `--branch <branch-name>`. If you omit
-`--branch`, the command resolves the repo's remote default branch automatically.
+If you need a specific branch, add `--branch <branch-name>`. Otherwise omit
+`--branch` and let the command resolve the repo's remote default branch
+automatically.
 
 Examples:
 
@@ -82,7 +91,8 @@ The clone stays visible in your Codespace:
 - `hse-logger` becomes `/workspaces/hse-logger`
 - `SerialPortNuggets` becomes `/workspaces/SerialPortNuggets`
 
-The command also prints the exact next `Open Folder...` step.
+The command also prints the exact next `Open Folder...` step. Use the printed
+path instead of guessing or opening the top of `/workspaces`.
 
 ## Open The Extension Host
 
@@ -105,7 +115,8 @@ open forwarded port `6010` manually.
 1. In the extension development host tab, click the top-left button with three
    stacked horizontal lines.
 2. Choose `File` -> `Open Folder...`.
-3. Paste the exact folder path for the repo you cloned, for example:
+3. Paste the exact folder path the clone command printed for the repo you
+   cloned, for example:
 
 ```text
 /workspaces/hse-logger
@@ -155,6 +166,9 @@ The second checkbox selection triggers comparison generation automatically.
   repo, not `/workspaces/vi-history-suite`.
 - If `VI History` does not appear, confirm you right-clicked a tracked `.vi`
   file and not a different file type.
+- Codespaces already runs `npm ci` on create and `npm run compile` on start.
+  Only if Codespace setup was interrupted or the extension host looks stale,
+  rerun `npm run compile` in the `vi-history-suite` repo root.
 - If you already completed the first-time setup and only need to update your
   fork or cloned repos, use
   [Refresh Codespace Repositories](Refresh-Codespace-Repositories).
