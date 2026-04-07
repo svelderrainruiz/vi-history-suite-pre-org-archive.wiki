@@ -51,16 +51,12 @@ repository and `resource/plugins/lv_icon.vi`, use:
 
 If you want the first-time generic public GitHub or GitLab repo flow, use:
 
-- [Clone Public Repo In Codespace](Clone-Public-Repo-In-Codespace)
+- [Review Public LabVIEW VI Changes](Review-Public-LabVIEW-VI-Changes)
 
 If you need to refresh an existing Codespace after the first successful run,
 use:
 
 - [Refresh Codespace Repositories](Refresh-Codespace-Repositories)
-
-If you want the separate manual-clone path for `ni/actor-framework`, use:
-
-- [Manual Actor Framework Clone](Manual-Actor-Framework-Clone)
 
 ## Packaging A Preview VSIX
 

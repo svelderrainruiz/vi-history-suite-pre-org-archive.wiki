@@ -46,22 +46,8 @@ npm run public:repo:clone -- --repo-url https://github.com/crossrulz/SerialPortN
 If your first-time generic clone omitted `--branch`, omit it again here so the
 command refreshes against the repo's current remote default branch.
 
-## Refresh The Manual Actor Framework Clone
-
-Run these commands in the Codespace terminal:
-
-```bash
-git -C /workspaces/actor-framework fetch origin develop
-git -C /workspaces/actor-framework checkout develop
-git -C /workspaces/actor-framework merge --ff-only origin/develop
-```
-
-That refreshes the manual `ni/actor-framework` clone used by
-[Manual Actor Framework Clone](Manual-Actor-Framework-Clone).
-
 ## Related Pages
 
 - [Fork Codespace Quickstart](Fork-Codespace-Quickstart)
-- [Clone Public Repo In Codespace](Clone-Public-Repo-In-Codespace)
-- [Manual Actor Framework Clone](Manual-Actor-Framework-Clone)
+- [Review Public LabVIEW VI Changes](Review-Public-LabVIEW-VI-Changes)
 - [Install And Release](Install-And-Release)

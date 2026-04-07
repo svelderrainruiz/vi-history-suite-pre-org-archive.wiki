@@ -2,8 +2,7 @@
 
 Use this only for the first successful run from your own fork.
 
-For governed procedure review, start from a brand new fork and a brand new
-Codespace instead of reusing an older one.
+Use this page from a brand-new fork and a brand-new Codespace.
 
 Use it when you want the easiest first proof without installing software on
 your machine beyond what GitHub Codespaces provides.
@@ -14,12 +13,9 @@ for `ni/labview-icon-editor`, and that repo contains the canonical sample VI:
 - repository: `ni/labview-icon-editor`
 - target VI: `resource/plugins/lv_icon.vi`
 
-If you want the separate manual example that proves the same public flow on a
-different repo, use [Manual Actor Framework Clone](Manual-Actor-Framework-Clone).
-
 If you want a first-time generic public GitHub or GitLab repo flow instead of
 the helper-backed icon-editor path, use
-[Clone Public Repo In Codespace](Clone-Public-Repo-In-Codespace).
+[Review Public LabVIEW VI Changes](Review-Public-LabVIEW-VI-Changes).
 
 ## Preconditions
 
@@ -29,6 +25,9 @@ the helper-backed icon-editor path, use
 
 If you are creating the fork now, clear GitHub's `Copy the main branch only`
 checkbox so the fork keeps `develop`.
+
+If your fork only contains `main` and does not contain `develop`, delete that
+fork and create it again with `Copy the main branch only` cleared.
 
 ## Goal
 
@@ -127,6 +126,6 @@ The second checkbox selection triggers comparison generation automatically.
 
 - [Install And Release](Install-And-Release)
 - [Refresh Codespace Repositories](Refresh-Codespace-Repositories)
-- [Clone Public Repo In Codespace](Clone-Public-Repo-In-Codespace)
+- [Review Public LabVIEW VI Changes](Review-Public-LabVIEW-VI-Changes)
 - [User Workflow](User-Workflow)
 - [Current State](Current-State)
