@@ -5,8 +5,11 @@
 - first retained exact-version release: `v0.2.0`
 - current development baseline: `1.0.0`
 
+The public GitHub repo is now the source-facing product surface for the next
+governed exact-version line.
+
 The public product is still consumed primarily through preview VSIX artifacts
-from the current branch until a later exact-version release is tagged.
+until a later exact-version release is tagged.
 
 ## Quick Evaluation
 
@@ -44,6 +47,10 @@ npm run package -- --out /tmp/vi-history-suite-1.0.0-preview.vsix
 ```
 
 Then install the resulting VSIX through VS Code.
+
+The public repo also retains a package-preview workflow:
+
+- `public-facade-package-preview.yml`
 
 ## Public Smoke
 

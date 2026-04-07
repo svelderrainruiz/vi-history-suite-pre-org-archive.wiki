@@ -11,6 +11,8 @@ history in Git repositories.
 - the extension-user compare flow is checkbox-selected: the second distinct
   commit checkbox triggers the comparison report automatically
 - no host LabVIEW installation is required for the installed extension path
+- the public GitHub repo is now the actual source-facing product surface, not
+  just a release kit
 
 ## Runtime Model
 
@@ -42,3 +44,7 @@ The public Linux smoke surface is:
 ```bash
 npm run public:smoke:linux
 ```
+
+The public package-preview workflow is:
+
+`public-facade-package-preview.yml`

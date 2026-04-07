@@ -20,8 +20,11 @@ This page summarizes the public extension-user product shape.
 
 ## Public Development Surface
 
+- the public repo is now the actual source-facing product surface
 - the public repo is expected to support devcontainer/Codespaces evaluation
 - preview VSIX packaging remains available from the repo
+- the public repo now retains a package-preview workflow in addition to the
+  Linux smoke lane
 - Marketplace publishing is not yet the active public distribution path
 
 ## Audience Boundary
