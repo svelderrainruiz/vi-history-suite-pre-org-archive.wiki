@@ -28,6 +28,7 @@ history in Git repositories.
 - [User Workflow](User-Workflow)
 - [Install And Release](Install-And-Release)
 - [Fork Codespace Quickstart](Fork-Codespace-Quickstart)
+- [Clone Public Repo In Codespace](Clone-Public-Repo-In-Codespace)
 - [Refresh Codespace Repositories](Refresh-Codespace-Repositories)
 - [Manual Actor Framework Clone](Manual-Actor-Framework-Clone)
 - [Comparison Reports And Dashboard Review](Comparison-Reports-And-Dashboard-Review)
@@ -40,6 +41,8 @@ Codespace:
 
 - open the repo in a devcontainer/Codespace
 - let `npm ci` complete
+- optionally run `npm run public:repo:clone -- --repo-url <https-url>` for a
+  public GitHub or GitLab target repo
 - press `F5` to launch the extension host
 - trigger the checkbox-selected compare flow on a tracked VI
 

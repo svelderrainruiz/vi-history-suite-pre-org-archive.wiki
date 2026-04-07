@@ -2,17 +2,20 @@
 
 ## Version Line
 
-- retained exact-version releases: `v0.2.0`, `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`
+- retained exact-version releases: `v0.2.0`, `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.0.4`, `v1.0.5`, `v1.0.6`, `v1.1.0`
 - burned exact-version line: `v1.0.2`
-- current exact-version line: `v1.0.3`
-- current published package line on `main`: `1.0.3`
+- current exact-version line: `v1.1.0`
+- current published package line on `main`: `1.1.0`
+- current develop package line on `develop`: `1.2.0`
+- active exact release candidate line on `develop`: `v1.2.0`
+- no `release/1.2.0` branch is active yet
 - public Codespaces evaluation branch: `develop`
 
 The public GitHub repo is now the source-facing product surface for the current
 governed exact-version line.
 
-The public product can now be consumed through the tagged `v1.0.3` exact
-release or through preview VSIX artifacts when you want the latest `main`
+The public product can now be consumed through the tagged `v1.1.0` exact
+release or through preview VSIX artifacts when you want the next `develop`
 candidate.
 
 ## Quick Evaluation
@@ -46,6 +49,10 @@ repository and `resource/plugins/lv_icon.vi`, use:
 
 - [Fork Codespace Quickstart](Fork-Codespace-Quickstart)
 
+If you want the first-time generic public GitHub or GitLab repo flow, use:
+
+- [Clone Public Repo In Codespace](Clone-Public-Repo-In-Codespace)
+
 If you need to refresh an existing Codespace after the first successful run,
 use:
 
@@ -61,7 +68,7 @@ From the repo root:
 
 ```bash
 npm run compile
-npm run package -- --out /tmp/vi-history-suite-1.0.3-preview.vsix
+npm run package -- --out /tmp/vi-history-suite-1.2.0-preview.vsix
 ```
 
 Then install the resulting VSIX through VS Code.
@@ -72,7 +79,7 @@ The public repo also retains a package-preview workflow:
 
 ## Exact Release
 
-The current exact public release line is `v1.0.3`.
+The current exact public release line is `v1.1.0`.
 
 Use the tagged public release when you need the governed released build rather
 than a preview package.

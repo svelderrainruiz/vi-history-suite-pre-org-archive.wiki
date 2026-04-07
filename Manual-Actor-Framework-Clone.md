@@ -2,6 +2,9 @@
 
 Use this only for the first successful manual-clone run from your own fork.
 
+For governed procedure review, start from a brand new fork and a brand new
+Codespace instead of reusing an older one.
+
 Use it when you want to evaluate VI History from your own fork-owned
 Codespace against `ni/actor-framework`.
 
@@ -97,6 +100,7 @@ open forwarded port `6010` manually.
 ## Related Pages
 
 - [Fork Codespace Quickstart](Fork-Codespace-Quickstart)
+- [Clone Public Repo In Codespace](Clone-Public-Repo-In-Codespace)
 - [Refresh Codespace Repositories](Refresh-Codespace-Repositories)
 - [User Workflow](User-Workflow)
 - [Install And Release](Install-And-Release)
