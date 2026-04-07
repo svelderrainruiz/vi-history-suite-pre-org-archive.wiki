@@ -27,6 +27,8 @@ history in Git repositories.
 
 - [User Workflow](User-Workflow)
 - [Install And Release](Install-And-Release)
+- [Fork Codespace Quickstart](Fork-Codespace-Quickstart)
+- [Manual Actor Framework Clone](Manual-Actor-Framework-Clone)
 - [Comparison Reports And Dashboard Review](Comparison-Reports-And-Dashboard-Review)
 - [Current State](Current-State)
 

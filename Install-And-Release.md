@@ -39,6 +39,15 @@ The repo ships:
 4. Open a tracked LabVIEW VI in a trusted Git repository.
 5. Use the two-checkbox compare flow.
 
+If you want the step-by-step fork-owner flow for the canonical public sample
+repository and `resource/plugins/lv_icon.vi`, use:
+
+- [Fork Codespace Quickstart](Fork-Codespace-Quickstart)
+
+If you want the separate manual-clone path for `ni/actor-framework`, use:
+
+- [Manual Actor Framework Clone](Manual-Actor-Framework-Clone)
+
 ## Packaging A Preview VSIX
 
 From the repo root:
