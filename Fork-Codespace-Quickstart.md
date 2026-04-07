@@ -1,7 +1,9 @@
 # Fork Codespace Quickstart
 
-Use this when you want the easiest first proof from your own fork without
-installing software on your machine beyond what GitHub Codespaces provides.
+Use this only for the first successful run from your own fork.
+
+Use it when you want the easiest first proof without installing software on
+your machine beyond what GitHub Codespaces provides.
 
 This is the easiest fork-owner path because the product ships a helper command
 for `ni/labview-icon-editor`, and that repo contains the canonical sample VI:
@@ -56,13 +58,16 @@ Codespace path `/workspaces/labview-icon-editor`.
 8. Press `F5` from the `vi-history-suite` Codespace window.
 9. Watch the bottom-right corner of the browser window.
 
-GitHub Codespaces normally shows this dialog:
+GitHub Codespaces may show this dialog:
 
 - `Your application running on port 6010 is available. See all forwarded ports`
 
-That dialog means Codespaces is forwarding the browser-based extension
-development host out of the container. Use it to open or switch to the second
-browser tab or window that runs the extension development host.
+That dialog means GitHub Codespaces is forwarding the extension development
+host out of the container. Use it to open or switch to the second browser tab
+or window that runs the extension development host.
+
+If that dialog does not appear, open the `Ports` tab in the bottom panel and
+open forwarded port `6010` manually.
 
 10. In the extension development host tab, click the top-left button with
     three stacked horizontal lines, then choose `File` -> `Open Folder...`.
@@ -80,7 +85,7 @@ resource/plugins/lv_icon.vi
 ```
 
 14. Right-click `lv_icon.vi` and choose `VI History`.
-15. In the `VI History` panel, select one commit checkbox.
+15. In the VI History panel, select one commit checkbox.
 16. Select a second distinct commit checkbox.
 
 The second checkbox selection triggers comparison generation automatically.

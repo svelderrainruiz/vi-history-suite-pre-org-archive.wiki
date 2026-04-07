@@ -1,6 +1,8 @@
 # Manual Actor Framework Clone
 
-Use this when you want to evaluate VI History from your own fork-owned
+Use this only for the first successful manual-clone run from your own fork.
+
+Use it when you want to evaluate VI History from your own fork-owned
 Codespace against `ni/actor-framework`.
 
 This page is intentionally manual.
@@ -52,13 +54,16 @@ git clone --branch develop https://github.com/ni/actor-framework.git /workspaces
 8. Press `F5` from the `vi-history-suite` Codespace window.
 9. Watch the bottom-right corner of the browser window.
 
-GitHub Codespaces normally shows this dialog:
+GitHub Codespaces may show this dialog:
 
 - `Your application running on port 6010 is available. See all forwarded ports`
 
-That dialog means Codespaces is forwarding the browser-based extension
-development host out of the container. Use it to open or switch to the second
-browser tab or window that runs the extension development host.
+That dialog means GitHub Codespaces is forwarding the extension development
+host out of the container. Use it to open or switch to the second browser tab
+or window that runs the extension development host.
+
+If that dialog does not appear, open the `Ports` tab in the bottom panel and
+open forwarded port `6010` manually.
 
 10. In the extension development host tab, click the top-left button with
     three stacked horizontal lines, then choose `File` -> `Open Folder...`.
@@ -71,7 +76,7 @@ browser tab or window that runs the extension development host.
 12. Trust the workspace if VS Code prompts for trust.
 13. Open a tracked LabVIEW VI that has at least two modifying commits.
 14. Right-click that VI and choose `VI History`.
-15. In the `VI History` panel, select one commit checkbox, then a second
+15. In the VI History panel, select one commit checkbox, then a second
     distinct commit checkbox to
     generate the comparison report automatically.
 
