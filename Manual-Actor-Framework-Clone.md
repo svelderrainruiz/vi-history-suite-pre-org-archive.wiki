@@ -15,7 +15,7 @@ This page is intentionally manual.
 
 - you have a fork of `svelderrainruiz/vi-history-suite`
 - your fork has GitHub Codespaces enabled
-- you can create a Codespace from your fork's `main` branch
+- your fork has a `develop` branch
 
 ## Goal
 
@@ -28,7 +28,7 @@ there.
 1. Open your fork of `vi-history-suite` on GitHub in your browser.
 2. Click `Code`, then `Codespaces`, then `New with options`.
 3. In the Codespace options dialog:
-   - keep branch `main`
+   - choose branch `develop`
    - choose the `16-core` machine type
    - if `16-core` is unavailable on your account, choose the largest machine
      type GitHub offers you
@@ -44,27 +44,21 @@ setup. The first setup installs Linux host packages and runs `npm ci`
 automatically.
 
 5. In the terminal that is already open at the bottom of the browser window,
-   create a workspace area for the manual clone:
+   clone `ni/actor-framework` manually:
 
 ```bash
-mkdir -p .cache/public-fixtures
+git clone --branch develop https://github.com/ni/actor-framework.git /workspaces/actor-framework
 ```
 
-6. Clone `ni/actor-framework` manually:
+If the clone already exists and you want the latest upstream `develop`, use:
 
 ```bash
-git clone https://github.com/ni/actor-framework.git .cache/public-fixtures/actor-framework
+git -C /workspaces/actor-framework fetch origin develop
+git -C /workspaces/actor-framework checkout develop
+git -C /workspaces/actor-framework merge --ff-only origin/develop
 ```
 
-If the clone already exists and you want the latest upstream `main`, use:
-
-```bash
-git -C .cache/public-fixtures/actor-framework fetch --depth 1 origin main
-git -C .cache/public-fixtures/actor-framework checkout main
-git -C .cache/public-fixtures/actor-framework merge --ff-only FETCH_HEAD
-```
-
-7. Press `F5` from the `vi-history-suite` Codespace window.
+6. Press `F5` from the `vi-history-suite` Codespace window.
 8. A second browser tab or window opens.
 
 That second browser tab is the extension development host. Use that second tab
@@ -74,7 +68,7 @@ for the remaining steps.
 10. Paste this folder path:
 
 ```text
-/workspaces/vi-history-suite/.cache/public-fixtures/actor-framework
+/workspaces/actor-framework
 ```
 
 If that path does not exist on your machine, go back to the original Codespace
@@ -91,11 +85,16 @@ tab, run `pwd`, and replace `/workspaces/vi-history-suite` with the path that
 
 - this path is manual on purpose, so future fork owners can reproduce it
   without waiting for a dedicated helper command
+- `ni/labview-icon-editor` remains the easier first proof because the repo
+  ships a helper for it; `ni/actor-framework` is the separate manual example
+  that proves the same public flow is not limited to the helper-backed sample
 - the extension's core two-commit compare flow is repo-agnostic, while deeper
   benchmark and maintainer-review evidence remain governed separately
 - first use may still pull the governed Docker image if it is missing in the
   Codespace session
-- you should not need to install Vitest manually for this fork-owner flow
+- if your browser VS Code profile already has the Vitest extension installed,
+  you may see an unrelated Vitest popup; close it and continue without
+  installing anything for VI History
 
 ## Related Pages
 

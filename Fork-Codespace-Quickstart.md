@@ -9,14 +9,14 @@ helper command for the sample repository:
 - helper-backed repository: `ni/labview-icon-editor`
 - target VI: `resource/plugins/lv_icon.vi`
 
-If you specifically want the second governed-family example repository,
-`ni/actor-framework`, use [Manual Actor Framework Clone](Manual-Actor-Framework-Clone).
+If you specifically want the separate governed-family example that proves the
+same flow on another repo, use [Manual Actor Framework Clone](Manual-Actor-Framework-Clone).
 
 ## Preconditions
 
 - you have a fork of `svelderrainruiz/vi-history-suite`
 - your fork has GitHub Codespaces enabled
-- you can create a Codespace from your fork's `main` branch
+- your fork has a `develop` branch
 
 ## Goal
 
@@ -28,7 +28,7 @@ your fork-owned Codespace session.
 1. Open your fork of `vi-history-suite` on GitHub in your browser.
 2. Click `Code`, then `Codespaces`, then `New with options`.
 3. In the Codespace options dialog:
-   - keep branch `main`
+   - choose branch `develop`
    - choose the `16-core` machine type
    - if `16-core` is unavailable on your account, choose the largest machine
      type GitHub offers you
@@ -44,15 +44,16 @@ setup. The first setup installs Linux host packages and runs `npm ci`
 automatically.
 
 5. In the terminal that is already open at the bottom of the browser window,
-   paste this command:
+   paste this exact command:
 
 ```bash
 npm run public:fixture:icon-editor
 ```
 
-This helper downloads the sample repository for you.
+This helper downloads the sample repository for you, repairs older shallow
+clones if needed, and places the sample repo in a visible sibling folder.
 
-If you already ran it before and want the latest upstream `main`, use:
+If you already ran it before and want the latest upstream `develop`, use:
 
 ```bash
 npm run public:fixture:icon-editor -- --refresh
@@ -68,12 +69,17 @@ for the remaining steps.
 9. Paste this folder path:
 
 ```text
-/workspaces/vi-history-suite/.cache/public-fixtures/labview-icon-editor
+/workspaces/labview-icon-editor
 ```
 
 If that path does not exist on your machine, go back to the original Codespace
-tab, run `pwd`, and replace `/workspaces/vi-history-suite` with the path that
-`pwd` printed.
+tab and run this command:
+
+```bash
+pwd
+```
+
+Then replace `/workspaces` with the path root that `pwd` printed.
 
 10. Trust the workspace if VS Code prompts for trust.
 11. In the Explorer, open:
@@ -98,18 +104,21 @@ The second checkbox selection triggers comparison generation automatically.
 - the first compare may take longer if the Docker image must be pulled
 - the compare view should lead with selected/base commit facts before deeper
   runtime diagnostics
-- you should not need to install Vitest manually for this fork-owner flow
+- if your browser VS Code profile already has the Vitest extension installed,
+  you may see an unrelated Vitest popup; close it and continue without
+  installing anything for VI History
 
 ## If Something Looks Wrong
 
 - rerun `npm run compile` in the `vi-history-suite` repo root
 - rerun `npm run public:fixture:icon-editor -- --refresh` if you want a clean
-  fast-forwarded `labview-icon-editor` clone
+  fast-forwarded `labview-icon-editor` clone on upstream `develop`
 - confirm you are working in the second browser tab that opened after `F5`
 - confirm the opened folder is the cloned `labview-icon-editor` workspace, not
   the `vi-history-suite` repo itself
-- if you still see a `Vitest not found` popup in a fresh Codespace, treat that
-  as a bug, close the popup, and continue with the LabVIEW steps above
+- if you still see a `Vitest not found` popup in a fresh Codespace, close it
+  and continue with the LabVIEW steps above; it is not part of the VI History
+  workflow
 
 ## Related Pages
 

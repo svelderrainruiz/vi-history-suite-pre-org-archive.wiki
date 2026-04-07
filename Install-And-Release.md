@@ -2,15 +2,16 @@
 
 ## Version Line
 
-- retained exact-version releases: `v0.2.0`, `v1.0.0`
-- current exact-version line: `v1.0.0`
-- current development baseline: `1.0.0`
+- retained exact-version releases: `v0.2.0`, `v1.0.0`, `v1.0.1`, `v1.0.2`
+- current exact-version line: `v1.0.2`
+- current published package line on `main`: `1.0.2`
+- public Codespaces evaluation branch: `develop`
 
 The public GitHub repo is now the source-facing product surface for the current
 governed exact-version line.
 
-The public product can now be consumed through the tagged `v1.0.0` exact
-release or through preview VSIX artifacts when you want the latest main-branch
+The public product can now be consumed through the tagged `v1.0.2` exact
+release or through preview VSIX artifacts when you want the latest `main`
 candidate.
 
 ## Quick Evaluation
