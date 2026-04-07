@@ -2,14 +2,16 @@
 
 ## Version Line
 
-- first retained exact-version release: `v0.2.0`
+- retained exact-version releases: `v0.2.0`, `v1.0.0`
+- current exact-version line: `v1.0.0`
 - current development baseline: `1.0.0`
 
-The public GitHub repo is now the source-facing product surface for the next
+The public GitHub repo is now the source-facing product surface for the current
 governed exact-version line.
 
-The public product is still consumed primarily through preview VSIX artifacts
-until a later exact-version release is tagged.
+The public product can now be consumed through the tagged `v1.0.0` exact
+release or through preview VSIX artifacts when you want the latest main-branch
+candidate.
 
 ## Quick Evaluation
 
@@ -51,6 +53,13 @@ Then install the resulting VSIX through VS Code.
 The public repo also retains a package-preview workflow:
 
 - `public-facade-package-preview.yml`
+
+## Exact Release
+
+The current exact public release line is `v1.0.0`.
+
+Use the tagged public release when you need the governed released build rather
+than a preview package.
 
 ## Public Smoke
 
