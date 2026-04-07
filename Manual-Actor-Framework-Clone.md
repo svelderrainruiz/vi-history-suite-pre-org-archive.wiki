@@ -7,9 +7,8 @@ This page is intentionally manual.
 
 - `ni/labview-icon-editor` is the easier first path because VI History ships a
   helper command for it
-- `ni/actor-framework` is the second governed-family example repository, so
-  this page proves the fork-owner path is not limited to the helper-backed icon
-  editor sample
+- `ni/actor-framework` is the separate manual example that proves the public
+  workflow is not limited to the helper-backed icon-editor path
 
 ## Preconditions
 
@@ -20,7 +19,7 @@ This page is intentionally manual.
 ## Goal
 
 End with a clean manual clone of `ni/actor-framework` inside the Codespace so
-you can open the repo in the extension development host and inspect VI history
+you can open that repo in the extension development host and inspect VI history
 there.
 
 ## Procedure
@@ -28,22 +27,19 @@ there.
 1. Open your fork of `vi-history-suite` on GitHub in your browser.
 2. Click `Code`, then `Codespaces`, then `New with options`.
 3. In the Codespace options dialog:
-   - choose branch `develop`
-   - choose the `16-core` machine type
+   - branch: `develop`
+   - machine type: `16-core`
    - if `16-core` is unavailable on your account, choose the largest machine
-     type GitHub offers you
+     GitHub offers you
    - click `Create codespace`
-4. GitHub opens browser-based Visual Studio Code.
-
-Expected browser message while the Codespace is starting:
-
-- `Setting up remote connection: Building codespace`
-
-Wait until that message disappears and the startup terminal finishes the first
-setup. The first setup installs Linux host packages and runs `npm ci`
-automatically.
-
-5. In the terminal that is already open at the bottom of the browser window,
+4. GitHub opens Visual Studio Code in your browser.
+5. Wait for the message `Setting up remote connection: Building codespace` to
+   disappear.
+6. Wait for the terminal at the bottom of the browser window to finish the
+   first automatic setup.
+7. If a popup says `Vitest not found in "vi-history-suite" folder`, close the
+   popup and continue. Do not install anything for that popup.
+8. In the terminal that is already open at the bottom of the browser window,
    clone `ni/actor-framework` manually:
 
 ```bash
@@ -58,27 +54,23 @@ git -C /workspaces/actor-framework checkout develop
 git -C /workspaces/actor-framework merge --ff-only origin/develop
 ```
 
-6. Press `F5` from the `vi-history-suite` Codespace window.
-8. A second browser tab or window opens.
+9. Press `F5` from the `vi-history-suite` Codespace window.
+10. A second browser tab or window opens.
 
 That second browser tab is the extension development host. Use that second tab
 for the remaining steps.
 
-9. In the extension development host tab, choose `File` -> `Open Folder...`.
-10. Paste this folder path:
+11. In the extension development host tab, choose `File` -> `Open Folder...`.
+12. Paste this exact folder path:
 
 ```text
 /workspaces/actor-framework
 ```
 
-If that path does not exist on your machine, go back to the original Codespace
-tab, run `pwd`, and replace `/workspaces/vi-history-suite` with the path that
-`pwd` printed.
-
-11. Trust the workspace if VS Code prompts for trust.
-12. Open a tracked LabVIEW VI that has at least two modifying commits.
-13. Right-click that VI and choose `VI History`.
-14. Select one commit checkbox, then a second distinct commit checkbox to
+13. Trust the workspace if VS Code prompts for trust.
+14. Open a tracked LabVIEW VI that has at least two modifying commits.
+15. Right-click that VI and choose `VI History`.
+16. Select one commit checkbox, then a second distinct commit checkbox to
     generate the comparison report automatically.
 
 ## Notes
@@ -92,8 +84,7 @@ tab, run `pwd`, and replace `/workspaces/vi-history-suite` with the path that
   benchmark and maintainer-review evidence remain governed separately
 - first use may still pull the governed Docker image if it is missing in the
   Codespace session
-- if your browser VS Code profile already has the Vitest extension installed,
-  you may see an unrelated Vitest popup; close it and continue without
+- if a `Vitest not found` popup appears, close it and continue without
   installing anything for VI History
 
 ## Related Pages

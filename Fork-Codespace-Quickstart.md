@@ -1,16 +1,16 @@
 # Fork Codespace Quickstart
 
 Use this when you want the easiest first proof from your own fork without
-installing local tooling beyond GitHub Codespaces.
+installing software on your machine beyond what GitHub Codespaces provides.
 
-This is the easier of the two fork-owner procedures because the product ships a
-helper command for the sample repository:
+This is the easiest fork-owner path because the product ships a helper command
+for `ni/labview-icon-editor`, and that repo contains the canonical sample VI:
 
-- helper-backed repository: `ni/labview-icon-editor`
+- repository: `ni/labview-icon-editor`
 - target VI: `resource/plugins/lv_icon.vi`
 
-If you specifically want the separate governed-family example that proves the
-same flow on another repo, use [Manual Actor Framework Clone](Manual-Actor-Framework-Clone).
+If you want the separate manual example that proves the same public flow on a
+different repo, use [Manual Actor Framework Clone](Manual-Actor-Framework-Clone).
 
 ## Preconditions
 
@@ -28,22 +28,21 @@ your fork-owned Codespace session.
 1. Open your fork of `vi-history-suite` on GitHub in your browser.
 2. Click `Code`, then `Codespaces`, then `New with options`.
 3. In the Codespace options dialog:
-   - choose branch `develop`
-   - choose the `16-core` machine type
+   - branch: `develop`
+   - machine type: `16-core`
    - if `16-core` is unavailable on your account, choose the largest machine
-     type GitHub offers you
+     GitHub offers you
    - click `Create codespace`
-4. GitHub opens browser-based Visual Studio Code.
-
-Expected browser message while the Codespace is starting:
-
-- `Setting up remote connection: Building codespace`
-
-Wait until that message disappears and the startup terminal finishes the first
-setup. The first setup installs Linux host packages and runs `npm ci`
-automatically.
-
-5. In the terminal that is already open at the bottom of the browser window,
+4. GitHub opens Visual Studio Code in your browser.
+5. Wait for the message `Setting up remote connection: Building codespace` to
+   disappear.
+6. Wait for the terminal at the bottom of the browser window to finish the
+   first automatic setup. That setup runs `npm ci` and the Linux host bootstrap
+   for you.
+7. If a popup says `Vitest not found in "vi-history-suite" folder`, close the
+   popup and continue. Do not install anything for that popup. It is not part
+   of the VI History workflow.
+8. In the terminal that is already open at the bottom of the browser window,
    paste this exact command:
 
 ```bash
@@ -59,44 +58,35 @@ If you already ran it before and want the latest upstream `develop`, use:
 npm run public:fixture:icon-editor -- --refresh
 ```
 
-6. Press `F5` from the `vi-history-suite` Codespace window.
-7. A second browser tab or window opens.
+9. Press `F5` from the `vi-history-suite` Codespace window.
+10. A second browser tab or window opens.
 
 That second browser tab is the extension development host. Use that second tab
 for the remaining steps.
 
-8. In the extension development host tab, choose `File` -> `Open Folder...`.
-9. Paste this folder path:
+11. In the extension development host tab, choose `File` -> `Open Folder...`.
+12. Paste this exact folder path:
 
 ```text
 /workspaces/labview-icon-editor
 ```
 
-If that path does not exist on your machine, go back to the original Codespace
-tab and run this command:
-
-```bash
-pwd
-```
-
-Then replace `/workspaces` with the path root that `pwd` printed.
-
-10. Trust the workspace if VS Code prompts for trust.
-11. In the Explorer, open:
+13. Trust the workspace if VS Code prompts for trust.
+14. In the Explorer, open this file:
 
 ```text
 resource/plugins/lv_icon.vi
 ```
 
-12. Right-click `lv_icon.vi` and choose `VI History`.
-13. In the history panel, select one commit checkbox.
-14. Select a second distinct commit checkbox.
+15. Right-click `lv_icon.vi` and choose `VI History`.
+16. In the history panel, select one commit checkbox.
+17. Select a second distinct commit checkbox.
 
 The second checkbox selection triggers comparison generation automatically.
 
-15. Wait for first-use Docker image acquisition if the governed Linux image is
+18. Wait for first-use Docker image acquisition if the governed Linux image is
     not already present in the Codespace session.
-16. Review the generated comparison report.
+19. Review the generated comparison report.
 
 ## What To Expect
 
@@ -104,8 +94,7 @@ The second checkbox selection triggers comparison generation automatically.
 - the first compare may take longer if the Docker image must be pulled
 - the compare view should lead with selected/base commit facts before deeper
   runtime diagnostics
-- if your browser VS Code profile already has the Vitest extension installed,
-  you may see an unrelated Vitest popup; close it and continue without
+- if a `Vitest not found` popup appears, close it and continue without
   installing anything for VI History
 
 ## If Something Looks Wrong
@@ -116,6 +105,9 @@ The second checkbox selection triggers comparison generation automatically.
 - confirm you are working in the second browser tab that opened after `F5`
 - confirm the opened folder is the cloned `labview-icon-editor` workspace, not
   the `vi-history-suite` repo itself
+- if `VI History` does not appear when you right-click `lv_icon.vi`, confirm
+  that you opened `/workspaces/labview-icon-editor`, not the `vi-history-suite`
+  repo, and confirm that the helper clone completed on upstream `develop`
 - if you still see a `Vitest not found` popup in a fresh Codespace, close it
   and continue with the LabVIEW steps above; it is not part of the VI History
   workflow

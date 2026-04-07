@@ -13,7 +13,8 @@ This page summarizes the public extension-user product shape.
 
 ## User-Facing Behavior
 
-- the current exact public release line is `v1.0.2`
+- the burned exact public release line is `v1.0.2`
+- the current exact public release line is `v1.0.3`
 - first use may pull the selected governed image
 - progress remains visible during image acquisition and compare execution
 - the compare view foregrounds selected/base commit facts
