@@ -46,6 +46,11 @@ repository and `resource/plugins/lv_icon.vi`, use:
 
 - [Fork Codespace Quickstart](Fork-Codespace-Quickstart)
 
+If you need to refresh an existing Codespace after the first successful run,
+use:
+
+- [Refresh Codespace Repositories](Refresh-Codespace-Repositories)
+
 If you want the separate manual-clone path for `ni/actor-framework`, use:
 
 - [Manual Actor Framework Clone](Manual-Actor-Framework-Clone)

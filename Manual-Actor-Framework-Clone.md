@@ -16,6 +16,9 @@ This page is intentionally manual.
 - your fork has GitHub Codespaces enabled
 - your fork has a `develop` branch
 
+If you are creating the fork now, clear GitHub's `Copy the main branch only`
+checkbox so the fork keeps `develop`.
+
 ## Goal
 
 End with a clean manual clone of `ni/actor-framework` inside the Codespace so
@@ -24,53 +27,52 @@ there.
 
 ## Procedure
 
-1. Open your fork of `vi-history-suite` on GitHub in your browser.
-2. Click `Code`, then `Codespaces`, then `New with options`.
-3. In the Codespace options dialog:
+1. If you are creating the fork now, open
+   `https://github.com/svelderrainruiz/vi-history-suite`, click `Fork`, and
+   clear `Copy the main branch only` before creating the fork.
+2. Open your fork of `vi-history-suite` on GitHub in your browser.
+3. Click `Code`. In the `Codespaces` section, click the `...` button
+   (`Codespace repository configuration`), then click `New with options`.
+4. In the Codespace options dialog:
    - branch: `develop`
    - machine type: `16-core`
    - if `16-core` is unavailable on your account, choose the largest machine
      GitHub offers you
    - click `Create codespace`
-4. GitHub opens Visual Studio Code in your browser.
-5. Wait for the message `Setting up remote connection: Building codespace` to
+5. GitHub opens Visual Studio Code in your browser.
+6. Wait for the message `Setting up remote connection: Building codespace` to
    disappear.
-6. Wait for the terminal at the bottom of the browser window to finish the
-   first automatic setup.
-7. If a popup says `Vitest not found in "vi-history-suite" folder`, close the
-   popup and continue. Do not install anything for that popup.
-8. In the terminal that is already open at the bottom of the browser window,
+7. In the terminal that is already open at the bottom of the browser window,
    clone `ni/actor-framework` manually:
 
 ```bash
 git clone --branch develop https://github.com/ni/actor-framework.git /workspaces/actor-framework
 ```
 
-If the clone already exists and you want the latest upstream `develop`, use:
+8. Press `F5` from the `vi-history-suite` Codespace window.
+9. Watch the bottom-right corner of the browser window.
 
-```bash
-git -C /workspaces/actor-framework fetch origin develop
-git -C /workspaces/actor-framework checkout develop
-git -C /workspaces/actor-framework merge --ff-only origin/develop
-```
+GitHub Codespaces normally shows this dialog:
 
-9. Press `F5` from the `vi-history-suite` Codespace window.
-10. A second browser tab or window opens.
+- `Your application running on port 6010 is available. See all forwarded ports`
 
-That second browser tab is the extension development host. Use that second tab
-for the remaining steps.
+That dialog means Codespaces is forwarding the browser-based extension
+development host out of the container. Use it to open or switch to the second
+browser tab or window that runs the extension development host.
 
-11. In the extension development host tab, choose `File` -> `Open Folder...`.
-12. Paste this exact folder path:
+10. In the extension development host tab, click the top-left button with
+    three stacked horizontal lines, then choose `File` -> `Open Folder...`.
+11. Paste this exact folder path:
 
 ```text
 /workspaces/actor-framework
 ```
 
-13. Trust the workspace if VS Code prompts for trust.
-14. Open a tracked LabVIEW VI that has at least two modifying commits.
-15. Right-click that VI and choose `VI History`.
-16. Select one commit checkbox, then a second distinct commit checkbox to
+12. Trust the workspace if VS Code prompts for trust.
+13. Open a tracked LabVIEW VI that has at least two modifying commits.
+14. Right-click that VI and choose `VI History`.
+15. In the `VI History` panel, select one commit checkbox, then a second
+    distinct commit checkbox to
     generate the comparison report automatically.
 
 ## Notes
@@ -84,11 +86,12 @@ for the remaining steps.
   benchmark and maintainer-review evidence remain governed separately
 - first use may still pull the governed Docker image if it is missing in the
   Codespace session
-- if a `Vitest not found` popup appears, close it and continue without
-  installing anything for VI History
+- the port `6010` dialog is expected in Codespaces; it is how the extension
+  development host is opened in your browser
 
 ## Related Pages
 
 - [Fork Codespace Quickstart](Fork-Codespace-Quickstart)
+- [Refresh Codespace Repositories](Refresh-Codespace-Repositories)
 - [User Workflow](User-Workflow)
 - [Install And Release](Install-And-Release)
