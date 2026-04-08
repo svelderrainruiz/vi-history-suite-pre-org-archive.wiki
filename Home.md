@@ -3,7 +3,28 @@
 `vi-history-suite` is a Visual Studio Code extension for reviewing LabVIEW VI
 history in Git repositories.
 
-## Public Product Shape
+## If You Installed The Extension
+
+Start here if you want to use the installed extension on a local Git
+repository. You do not need to fork the repo or learn the branch model for
+this path.
+
+Use these pages first:
+
+- [Install And Release](Install-And-Release)
+- [User Workflow](User-Workflow)
+- [Comparison Reports And Dashboard Review](Comparison-Reports-And-Dashboard-Review)
+
+Local workflow summary:
+
+1. open a trusted Git repository containing an eligible LabVIEW VI
+2. run `VI History`
+3. select one commit checkbox
+4. select a second distinct commit checkbox
+5. wait for first-use image acquisition if needed
+6. review the generated comparison report
+
+## Installed Runtime Model
 
 - the installed extension compare path is Docker-only and x64-only
 - the compare workflow is repo-agnostic for trusted Git repositories with a
@@ -11,8 +32,6 @@ history in Git repositories.
 - the extension-user compare flow is checkbox-selected: the second distinct
   commit checkbox triggers the comparison report automatically
 - no host LabVIEW installation is required for the installed extension path
-- the public GitHub repo is now the actual source-facing product surface, not
-  just a release kit
 
 ## Runtime Model
 
@@ -23,7 +42,17 @@ history in Git repositories.
 - if Docker is unavailable or the selected image cannot be acquired, the
   extension fails closed instead of probing host LabVIEW
 
-## Start Here
+## Source Evaluation And Codespaces
+
+- [Fork Codespace Quickstart](Fork-Codespace-Quickstart)
+- [Review Public LabVIEW VI Changes](Review-Public-LabVIEW-VI-Changes)
+- [Refresh Codespace Repositories](Refresh-Codespace-Repositories)
+
+Use the source-evaluation lane when you want to inspect the repo, run the
+extension in a devcontainer/Codespace, or test a public GitHub/GitLab repo
+through the maintained fork-owner procedures.
+
+## More Reading
 
 - [User Workflow](User-Workflow)
 - [Install And Release](Install-And-Release)

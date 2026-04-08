@@ -2,39 +2,57 @@
 
 ## Version Line
 
-- retained exact-version releases: `v0.2.0`, `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.0.4`, `v1.0.5`, `v1.0.6`, `v1.1.0`
+- retained exact-version releases: `v0.2.0`, `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.0.4`, `v1.0.5`, `v1.0.6`, `v1.1.0`, `v1.2.0`
 - burned exact-version line: `v1.0.2`
-- current exact-version line: `v1.1.0`
-- current published package line on `main`: `1.1.0`
-- current develop package line on `develop`: `1.2.0`
-- active exact release candidate line on `develop`: `v1.2.0`
-- no `release/1.2.0` branch is active yet
+- current exact-version line: `v1.2.0`
+- current published package line on `main`: `1.2.0`
+- current develop package line on `develop`: `1.2.1`
+- active exact release candidate line on `develop`: `v1.2.1`
+- no `release/1.2.1` branch is active yet
 - public Codespaces evaluation branch: `develop`
 
-The public GitHub repo is now the source-facing product surface for the current
-governed exact-version line.
+## Installed Extension Users
 
-The public product can now be consumed through the tagged `v1.1.0` exact
-release or through preview VSIX artifacts when you want the next `develop`
-candidate.
+If you want to use the installed extension locally, start here.
 
-## Quick Evaluation
+Supported install surfaces:
 
-The least-invasive public evaluation path is a Docker-capable devcontainer or
-Codespace.
+- VS Code Marketplace listing:
+  `https://marketplace.visualstudio.com/items?itemName=svelderrainruiz.vi-history-suite`
+- exact released VSIX from GitHub release `v1.2.0`
+- preview VSIX artifacts only when you intentionally want the next `develop`
+  candidate instead of the current exact released line
 
-Expected environment:
+Required local environment:
 
 - Docker available in the session
-- Node.js available through the repo toolchain
-- Visual Studio Code extension-host support
+- Visual Studio Code
+- a trusted Git repository containing an eligible LabVIEW VI
 
-The repo ships:
+Not required:
 
-- `.devcontainer/devcontainer.json`
-- `.vscode/launch.json`
-- `.vscode/tasks.json`
-- `.vscode/extensions.json`
+- a fork of this repo
+- GitHub Codespaces
+- host LabVIEW
+
+## Local Use
+
+1. Install the extension from the Marketplace or from the governed exact VSIX.
+2. Open a trusted Git repository containing an eligible LabVIEW VI.
+3. Right-click the VI and choose `VI History`.
+4. Select one commit checkbox.
+5. Select a second distinct commit checkbox.
+6. Wait for first-use image acquisition if the governed image is not already
+   present.
+7. Review the generated comparison report.
+
+## Source Evaluation And Codespaces
+
+Use this lane only when you want to evaluate the source repo, run a preview
+candidate, or follow the maintained fork-owner procedures.
+
+The least-invasive source-evaluation path is a Docker-capable devcontainer or
+Codespace.
 
 ## Devcontainer Or Codespace Flow
 
@@ -64,7 +82,7 @@ From the repo root:
 
 ```bash
 npm run compile
-npm run package -- --out /tmp/vi-history-suite-1.2.0-preview.vsix
+npm run package -- --out /tmp/vi-history-suite-1.2.1-preview.vsix
 ```
 
 Then install the resulting VSIX through VS Code.
@@ -75,7 +93,7 @@ The public repo also retains a package-preview workflow:
 
 ## Exact Release
 
-The current exact public release line is `v1.1.0`.
+The current exact public release line is `v1.2.0`.
 
 Use the tagged public release when you need the governed released build rather
 than a preview package.
