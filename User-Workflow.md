@@ -4,12 +4,18 @@
 
 The shipped extension-user workflow assumes:
 
-- the extension is installed from a preview VSIX or future tagged release
+- the extension is installed from the VS Code Marketplace, the current exact
+  released VSIX, or a preview VSIX when you intentionally want the next
+  candidate
 - the workspace is trusted
 - the target file is a tracked LabVIEW VI in a Git repository
 - at least two commits modify that VI
-- Docker is installed and running on the current host
-- `docker info` succeeds in the same session that launched VS Code
+- before the first compare, Docker is installed and running on the current host
+- before the first compare, `docker info` succeeds in the same session that
+  launched VS Code
+
+If Docker is not installed yet or not running yet, install or start it first,
+then rerun the compare flow.
 
 ## Compare Flow
 

@@ -58,6 +58,9 @@ Use the source-evaluation lane when you want to inspect the repo, run the
 extension in a devcontainer/Codespace, or test a public GitHub/GitLab repo
 through the maintained fork-owner procedures.
 
+When you are evaluating the next public candidate, use `develop` rather than
+GitHub's default `main` branch.
+
 ## More Reading
 
 - [User Workflow](User-Workflow)
@@ -73,10 +76,10 @@ through the maintained fork-owner procedures.
 The public repo is expected to work in a Docker-capable devcontainer or
 Codespace:
 
-- open the repo in a devcontainer/Codespace
+- open the repo on `develop` in a devcontainer/Codespace
 - let `npm ci` complete
 - optionally run `npm run public:repo:clone -- --repo-url <https-url>` for a
-  public GitHub or GitLab target repo
+  public `https://github.com/...` or `https://gitlab.com/...` target repo
 - press `F5` to launch the extension host
 - trigger the checkbox-selected compare flow on a tracked VI
 

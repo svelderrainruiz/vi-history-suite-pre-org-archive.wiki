@@ -2,7 +2,7 @@
 
 ## Version Line
 
-- retained exact-version releases: `v0.2.0`, `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.0.4`, `v1.0.5`, `v1.0.6`, `v1.1.0`, `v1.2.0`
+- retained exact-version releases: `v0.2.0`, `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.0.4`, `v1.0.5`, `v1.0.6`, `v1.1.0`, `v1.2.0`, `v1.2.1`
 - burned exact-version line: `v1.0.2`
 - current exact-version line: `v1.2.1`
 - current published package line on `main`: `1.2.1`
@@ -19,7 +19,7 @@ Supported install surfaces:
 
 - VS Code Marketplace listing:
   `https://marketplace.visualstudio.com/items?itemName=svelderrainruiz.vi-history-suite`
-- exact released VSIX from GitHub release `v1.2.0`
+- exact released VSIX from GitHub release `v1.2.1`
 - preview VSIX artifacts only when you intentionally want the next `develop`
   candidate instead of the current exact released line
 
@@ -68,7 +68,7 @@ Codespace.
 
 ## Devcontainer Or Codespace Flow
 
-1. Open the repo in a devcontainer or Codespace.
+1. Open the repo or your fork on `develop` in a devcontainer or Codespace.
 2. Let `npm ci` complete.
 3. Run `F5` to launch the extension host.
 4. Open a tracked LabVIEW VI in a trusted Git repository.
@@ -82,6 +82,9 @@ repository and `resource/plugins/lv_icon.vi`, use:
 If you want the first-time generic public GitHub or GitLab repo flow, use:
 
 - [Review Public LabVIEW VI Changes](Review-Public-LabVIEW-VI-Changes)
+
+That generic bootstrap is intentionally limited to public
+`https://github.com/...` and `https://gitlab.com/...` repository URLs.
 
 If you need to refresh an existing Codespace after the first successful run,
 use:
