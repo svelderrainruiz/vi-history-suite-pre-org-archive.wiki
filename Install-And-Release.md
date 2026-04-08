@@ -2,10 +2,10 @@
 
 ## Version Line
 
-- retained exact-version releases: `v0.2.0`, `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.0.4`, `v1.0.5`, `v1.0.6`, `v1.1.0`, `v1.2.0`, `v1.2.1`
+- retained exact-version releases: `v0.2.0`, `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.0.4`, `v1.0.5`, `v1.0.6`, `v1.1.0`, `v1.2.0`, `v1.2.1`, `v1.2.2`
 - burned exact-version line: `v1.0.2`
-- current exact-version line: `v1.2.1`
-- current published package line on `main`: `1.2.1`
+- current exact-version line: `v1.2.2`
+- current published package line on `main`: `1.2.2`
 - current develop package line on `develop`: `1.2.2`
 - active exact release candidate line on `develop`: `v1.2.2`
 - no `release/1.2.2` branch is active yet
@@ -19,7 +19,7 @@ Supported install surfaces:
 
 - VS Code Marketplace listing:
   `https://marketplace.visualstudio.com/items?itemName=svelderrainruiz.vi-history-suite`
-- exact released VSIX from GitHub release `v1.2.1`
+- exact released VSIX from GitHub release `v1.2.2`
 - preview VSIX artifacts only when you intentionally want the next `develop`
   candidate instead of the current exact released line
 
@@ -108,7 +108,7 @@ The public repo also retains a package-preview workflow:
 
 ## Exact Release
 
-The current exact public release line is `v1.2.1`.
+The current exact public release line is `v1.2.2`.
 
 Use the tagged public release when you need the governed released build rather
 than a preview package.

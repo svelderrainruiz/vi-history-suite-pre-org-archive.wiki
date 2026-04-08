@@ -6,8 +6,8 @@ public evaluators.
 ## Current Public Release
 
 - burned exact public release line: `v1.0.2`
-- current exact public release line: `v1.2.1`
-- current published package line on `main`: `1.2.1`
+- current exact public release line: `v1.2.2`
+- current published package line on `main`: `1.2.2`
 - current VS Code Marketplace item:
   `https://marketplace.visualstudio.com/items?itemName=svelderrainruiz.vi-history-suite`
 - current public candidate line on `develop`: `v1.2.2`
