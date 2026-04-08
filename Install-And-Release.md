@@ -4,11 +4,11 @@
 
 - retained exact-version releases: `v0.2.0`, `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.0.4`, `v1.0.5`, `v1.0.6`, `v1.1.0`, `v1.2.0`
 - burned exact-version line: `v1.0.2`
-- current exact-version line: `v1.2.0`
-- current published package line on `main`: `1.2.0`
-- current develop package line on `develop`: `1.2.1`
-- active exact release candidate line on `develop`: `v1.2.1`
-- no `release/1.2.1` branch is active yet
+- current exact-version line: `v1.2.1`
+- current published package line on `main`: `1.2.1`
+- current develop package line on `develop`: `1.2.2`
+- active exact release candidate line on `develop`: `v1.2.2`
+- no `release/1.2.2` branch is active yet
 - public Codespaces evaluation branch: `develop`
 
 ## Installed Extension Users
@@ -25,7 +25,7 @@ Supported install surfaces:
 
 Required local environment:
 
-- Docker available in the session
+- Docker installed and running in the same session that launches VS Code
 - Visual Studio Code
 - a trusted Git repository containing an eligible LabVIEW VI
 
@@ -35,16 +35,28 @@ Not required:
 - GitHub Codespaces
 - host LabVIEW
 
+Before the first compare on a fresh machine, confirm Docker is ready:
+
+```bash
+docker version
+docker info --format '{{.OSType}}'
+```
+
+If those checks fail, install or start Docker before expecting image
+acquisition to begin.
+
 ## Local Use
 
 1. Install the extension from the Marketplace or from the governed exact VSIX.
-2. Open a trusted Git repository containing an eligible LabVIEW VI.
-3. Right-click the VI and choose `VI History`.
-4. Select one commit checkbox.
-5. Select a second distinct commit checkbox.
-6. Wait for first-use image acquisition if the governed image is not already
-   present.
-7. Review the generated comparison report.
+2. Install or start Docker, then confirm `docker info` works in the same
+   session that will run VS Code.
+3. Open a trusted Git repository containing an eligible LabVIEW VI.
+4. Right-click the VI and choose `VI History`.
+5. Select one commit checkbox.
+6. Select a second distinct commit checkbox.
+7. If the governed image is missing but Docker is ready, wait for first-use
+   image acquisition.
+8. Review the generated comparison report.
 
 ## Source Evaluation And Codespaces
 
@@ -82,7 +94,7 @@ From the repo root:
 
 ```bash
 npm run compile
-npm run package -- --out /tmp/vi-history-suite-1.2.1-preview.vsix
+npm run package -- --out /tmp/vi-history-suite-1.2.2-preview.vsix
 ```
 
 Then install the resulting VSIX through VS Code.
@@ -93,7 +105,7 @@ The public repo also retains a package-preview workflow:
 
 ## Exact Release
 
-The current exact public release line is `v1.2.0`.
+The current exact public release line is `v1.2.1`.
 
 Use the tagged public release when you need the governed released build rather
 than a preview package.

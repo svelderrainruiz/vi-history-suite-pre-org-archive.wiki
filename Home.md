@@ -17,16 +17,21 @@ Use these pages first:
 
 Local workflow summary:
 
-1. open a trusted Git repository containing an eligible LabVIEW VI
-2. run `VI History`
-3. select one commit checkbox
-4. select a second distinct commit checkbox
-5. wait for first-use image acquisition if needed
-6. review the generated comparison report
+1. install or start Docker Desktop or Docker, then confirm `docker info`
+   succeeds in the same session that will run VS Code
+2. open a trusted Git repository containing an eligible LabVIEW VI
+3. run `VI History`
+4. select one commit checkbox
+5. select a second distinct commit checkbox
+6. if Docker is ready and the governed image is missing, wait for first-use
+   image acquisition
+7. review the generated comparison report
 
 ## Installed Runtime Model
 
 - the installed extension compare path is Docker-only and x64-only
+- Docker CLI plus a running Docker daemon are prerequisites for the first
+  compare
 - the compare workflow is repo-agnostic for trusted Git repositories with a
   tracked VI and at least two modifying commits
 - the extension-user compare flow is checkbox-selected: the second distinct
@@ -39,8 +44,9 @@ Local workflow summary:
   current Docker daemon engine
 - on Linux hosts, the extension uses the governed Linux container image
 - when the selected image is missing, first use pulls it with visible progress
-- if Docker is unavailable or the selected image cannot be acquired, the
-  extension fails closed instead of probing host LabVIEW
+- if Docker is not installed yet, not running yet, or the selected image
+  cannot be acquired, the extension fails closed instead of probing host
+  LabVIEW
 
 ## Source Evaluation And Codespaces
 

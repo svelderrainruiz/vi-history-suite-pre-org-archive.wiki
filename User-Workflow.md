@@ -8,7 +8,8 @@ The shipped extension-user workflow assumes:
 - the workspace is trusted
 - the target file is a tracked LabVIEW VI in a Git repository
 - at least two commits modify that VI
-- Docker is available on the current host
+- Docker is installed and running on the current host
+- `docker info` succeeds in the same session that launched VS Code
 
 ## Compare Flow
 
@@ -35,8 +36,8 @@ The installed extension uses one Docker-only compare contract.
   governed Linux image
 - on Linux hosts, the governed Linux image is the compare surface
 - if the selected image is missing, the extension pulls it before runtime launch
-- if Docker is unavailable or the selected image cannot be acquired, the
-  extension stops with next-step guidance
+- if Docker is not installed yet, not running yet, or the selected image
+  cannot be acquired, the extension stops with next-step guidance
 
 ## Comparison View
 

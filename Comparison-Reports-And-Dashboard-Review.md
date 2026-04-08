@@ -48,6 +48,8 @@ throwaway output.
   pulled first
 - cancellation is honored instead of opening a late result after you cancel
 - trusted workspaces are required for compare generation
+- if Docker is not installed yet or not running yet, the action stops before
+  image acquisition and tells you to install or start Docker first
 
 ## Public Product Boundary
 
@@ -56,5 +58,5 @@ The installed extension compare path is Docker-only and x64-only.
 - on Windows, the current Docker daemon engine selects the governed Windows or
   Linux image
 - on Linux hosts, the governed Linux image is used
-- if Docker is unavailable or the governed image cannot be acquired, the
-  extension stops and tells you what to fix
+- if Docker is not installed yet, not running yet, or the governed image
+  cannot be acquired, the extension stops and tells you what to fix
