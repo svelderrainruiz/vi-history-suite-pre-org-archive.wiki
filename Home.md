@@ -15,38 +15,42 @@ Use these pages first:
 - [User Workflow](User-Workflow)
 - [Comparison Reports And Dashboard Review](Comparison-Reports-And-Dashboard-Review)
 
-Local workflow summary:
+The public exact release and the maintained public candidate are intentionally
+split:
 
-1. install or start Docker Desktop or Docker, then confirm `docker info`
-   succeeds in the same session that will run VS Code
-2. open a trusted Git repository containing an eligible LabVIEW VI
-3. run `VI History`
-4. select one commit checkbox
-5. select a second distinct commit checkbox
-6. if Docker is ready and the governed image is missing, wait for first-use
-   image acquisition
-7. review the generated comparison report
+- exact released `main` and Marketplace `1.2.2`: Docker-only and x64-only
+- maintained public `develop` candidate: host-default Windows local
+  `LabVIEWCLI` plus one bounded expert Docker provider selected through the
+  generated settings CLI
+
+Maintained public candidate workflow on `develop`:
+
+1. run `VI History: Prepare Local Runtime Settings CLI`
+2. persist the provider, LabVIEW version, and LabVIEW bitness through
+   `vihs-runtime-settings --provider <host|docker> --labview-version <major> --labview-bitness <x86|x64>`
+3. if VS Code was already open when the CLI updated settings, reload or restart
+   the window
+4. run `VI History: Check Runtime Readiness`
+5. open a trusted Git repository containing an eligible LabVIEW VI
+6. run `VI History`
+7. select exactly two retained revisions with the commit checkboxes
+8. review the explicit compare preflight section, then choose `Compare`
+9. review the generated comparison report or the retained blocked/runtime facts
 
 ## Installed Runtime Model
 
-- the installed extension compare path is Docker-only and x64-only
-- Docker CLI plus a running Docker daemon are prerequisites for the first
-  compare
-- the compare workflow is repo-agnostic for trusted Git repositories with a
-  tracked VI and at least two modifying commits
-- the extension-user compare flow is checkbox-selected: the second distinct
-  commit checkbox triggers the comparison report automatically
-- no host LabVIEW installation is required for the installed extension path
-
-## Runtime Model
-
-- on Windows, the extension uses the governed container image that matches the
-  current Docker daemon engine
-- on Linux hosts, the extension uses the governed Linux container image
-- when the selected image is missing, first use pulls it with visible progress
-- if Docker is not installed yet, not running yet, or the selected image
-  cannot be acquired, the extension fails closed instead of probing host
-  LabVIEW
+- Windows defaults to local `LabVIEWCLI` when the persisted provider is absent
+- Docker remains a bounded expert provider selected through the generated
+  settings CLI instead of a panel-side picker
+- `viHistorySuite.labviewVersion` and `viHistorySuite.labviewBitness` are
+  required across both provider classes
+- `VI History: Check Runtime Readiness` and `vihs-runtime-settings --validate`
+  expose whether the current bundle is `ready`, `needs-image-acquisition`, or
+  blocked
+- if Docker is selected, the extension derives the governed Windows or Linux
+  image family from the current Docker engine and fails closed on unsupported
+  `x86`
+- exact released `main` stays Docker-only and x64-only
 
 ## Source Evaluation And Codespaces
 
@@ -81,7 +85,7 @@ Codespace:
 - optionally run `npm run public:repo:clone -- --repo-url <https-url>` for a
   public `https://github.com/...` or `https://gitlab.com/...` target repo
 - press `F5` to launch the extension host
-- trigger the checkbox-selected compare flow on a tracked VI
+- use the explicit compare-preflight workflow
 
 The public Linux smoke surface is:
 

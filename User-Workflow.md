@@ -10,20 +10,23 @@ The shipped extension-user workflow assumes:
 - the workspace is trusted
 - the target file is a tracked LabVIEW VI in a Git repository
 - at least two commits modify that VI
-- before the first compare, Docker is installed and running on the current host
-- before the first compare, `docker info` succeeds in the same session that
-  launched VS Code
-
-If Docker is not installed yet or not running yet, install or start it first,
-then rerun the compare flow.
+- for the exact released `main` path: Docker is installed and running on the
+  current host, and `docker info` succeeds in the same session that launched
+  VS Code
+- for the maintained public `develop` candidate: the provider, LabVIEW version,
+  and LabVIEW bitness are persisted through `vihs-runtime-settings`
+- if VS Code was already open when the generated settings CLI changed the
+  provider bundle, the window is reloaded or restarted before compare preflight
+  is trusted
 
 ## Compare Flow
 
 1. Right-click an eligible VI and choose `VI History`.
 2. Review the retained commit chronology in the panel.
-3. Select one commit checkbox.
-4. Select a second distinct commit checkbox.
-5. The second checkbox selection triggers comparison generation automatically.
+3. Select exactly two retained revisions with the commit checkboxes.
+4. Review the explicit compare preflight section for the exact selected/base
+   pair and runtime facts.
+5. Choose `Compare`.
 
 Current compare truth:
 
@@ -31,26 +34,36 @@ Current compare truth:
 - the newer selected commit becomes the comparison `selected` side
 - the older selected commit becomes the comparison `base` side
 - the oldest retained row can still be selected as the older/base side
+- compare does not auto-run when the second distinct commit is selected
 
 ## Runtime Policy
 
-The installed extension uses one Docker-only compare contract.
+The installed extension now has one exact released path plus one maintained
+public candidate path:
 
-- the extension no longer asks users to choose host-native versus Docker mode
-- compare generation is constrained to governed x64 container surfaces
-- on Windows, the current Docker daemon engine selects the governed Windows or
-  governed Linux image
-- on Linux hosts, the governed Linux image is the compare surface
-- if the selected image is missing, the extension pulls it before runtime launch
-- if Docker is not installed yet, not running yet, or the selected image
-  cannot be acquired, the extension stops with next-step guidance
+- exact released `main` / Marketplace `1.2.2`: Docker-only and x64-only
+- maintained public `develop` candidate: host-default Windows local
+  `LabVIEWCLI` plus one bounded expert Docker provider selected through the
+  generated settings CLI
+
+Candidate runtime rules:
+
+- Windows defaults to local `LabVIEWCLI` when the persisted provider is absent
+- Docker remains a bounded expert provider selected through the generated CLI
+- `viHistorySuite.labviewVersion` and `viHistorySuite.labviewBitness` are
+  required across both provider classes
+- if the selected Docker image is missing, the extension pulls it before
+  compare execution
+- Docker `x86` is unsupported and fails closed with host-or-`x64` guidance
+- if the chosen provider bundle is blocked, compare stops with next-step
+  guidance instead of degrading into unsupported VI text diff behavior
 
 ## Comparison View
 
-When a checkbox-selected pair is generated, the compare surface leads with
-commit facts instead of runtime detail:
+The compare surface leads with retained commit facts instead of runtime detail:
 
-- selected/base commit hash
+- selected commit hash
+- base commit hash
 - date
 - author
 - subject
@@ -63,6 +76,6 @@ the main compare reading surface.
 The primary shipped compare workflow is repo-agnostic.
 
 - any trusted Git repository with a tracked LabVIEW VI and enough history can
-  use the checkbox-selected compare flow
+  use the explicit compare-preflight flow
 - deeper benchmark, maintainer review, and control-plane evidence remain
   separate from the public extension-user workflow

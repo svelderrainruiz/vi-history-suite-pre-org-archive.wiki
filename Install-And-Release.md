@@ -6,9 +6,9 @@
 - burned exact-version line: `v1.0.2`
 - current exact-version line: `v1.2.2`
 - current published package line on `main`: `1.2.2`
-- current develop package line on `develop`: `1.2.2`
-- active exact release candidate line on `develop`: `v1.2.2`
-- no `release/1.2.2` branch is active yet
+- current develop package line on `develop`: `1.3.0`
+- active public candidate line on `develop`: `v1.3.0`
+- no `release/1.3.0` branch is active yet
 - public Codespaces evaluation branch: `develop`
 
 ## Installed Extension Users
@@ -23,40 +23,68 @@ Supported install surfaces:
 - preview VSIX artifacts only when you intentionally want the next `develop`
   candidate instead of the current exact released line
 
+The public runtime contract is intentionally split:
+
+- exact released `main` / Marketplace `1.2.2`: Docker-only and x64-only
+- maintained public `develop` candidate: host-default Windows local
+  `LabVIEWCLI` plus one bounded expert Docker provider selected through the
+  generated settings CLI
+
 Required local environment:
 
-- Docker installed and running in the same session that launches VS Code
 - Visual Studio Code
 - a trusted Git repository containing an eligible LabVIEW VI
+- for the exact released Docker-only route: Docker installed and running in the
+  same session that launches VS Code
+- for the maintained public candidate host route: one local Windows LabVIEW
+  installation plus one matching `LabVIEWCLI` surface for the requested
+  version and bitness
 
 Not required:
 
 - a fork of this repo
 - GitHub Codespaces
-- host LabVIEW
+- for the exact released Docker-only route: host LabVIEW
 
-Before the first compare on a fresh machine, confirm Docker is ready:
+Before the first compare on the maintained public candidate, confirm the
+runtime bundle is ready:
+
+```bash
+VI History: Prepare Local Runtime Settings CLI
+vihs-runtime-settings --provider <host|docker> --labview-version <major> --labview-bitness <x86|x64>
+vihs-runtime-settings --validate
+```
+
+If you are using Docker, also confirm:
 
 ```bash
 docker version
 docker info --format '{{.OSType}}'
 ```
 
-If those checks fail, install or start Docker before expecting image
-acquisition to begin.
+If those checks fail, correct provider, version, bitness, or Docker readiness
+before expecting Compare to run.
 
 ## Local Use
 
-1. Install the extension from the Marketplace or from the governed exact VSIX.
-2. Install or start Docker, then confirm `docker info` works in the same
-   session that will run VS Code.
-3. Open a trusted Git repository containing an eligible LabVIEW VI.
-4. Right-click the VI and choose `VI History`.
-5. Select one commit checkbox.
-6. Select a second distinct commit checkbox.
-7. If the governed image is missing but Docker is ready, wait for first-use
-   image acquisition.
-8. Review the generated comparison report.
+1. Install the extension from the Marketplace, from the exact released VSIX,
+   or from a candidate build when you intentionally want the next line.
+2. On the maintained public candidate, run
+   `VI History: Prepare Local Runtime Settings CLI`.
+3. Persist the provider, LabVIEW version, and LabVIEW bitness through
+   `vihs-runtime-settings`.
+4. If VS Code was already open when the CLI changed settings, reload or
+   restart the window.
+5. Run `VI History: Check Runtime Readiness`.
+6. Open a trusted Git repository containing an eligible LabVIEW VI.
+7. Right-click the VI and choose `VI History`.
+8. Select exactly two retained revisions with the commit checkboxes.
+9. Review the explicit compare preflight section.
+10. Choose `Compare`.
+11. If Docker is selected and the governed image is not already present but
+    Docker is ready, wait for first-use image acquisition.
+12. Review the generated comparison report or the retained blocked/runtime
+    facts.
 
 ## Source Evaluation And Codespaces
 
@@ -72,7 +100,7 @@ Codespace.
 2. Let `npm ci` complete.
 3. Run `F5` to launch the extension host.
 4. Open a tracked LabVIEW VI in a trusted Git repository.
-5. Use the two-checkbox compare flow.
+5. Use the explicit compare-preflight workflow.
 
 If you want the step-by-step fork-owner flow for the canonical public sample
 repository and `resource/plugins/lv_icon.vi`, use:
@@ -97,7 +125,7 @@ From the repo root:
 
 ```bash
 npm run compile
-npm run package -- --out /tmp/vi-history-suite-1.2.2-preview.vsix
+npm run package -- --out /tmp/vi-history-suite-1.3.0-preview.vsix
 ```
 
 Then install the resulting VSIX through VS Code.
@@ -121,5 +149,5 @@ The public Linux smoke lane is:
 npm run public:smoke:linux
 ```
 
-That smoke is intended to validate the public Docker product path rather than a
-host-LabVIEW workflow.
+That smoke validates the public Linux development path. It does not prove the
+Windows local `LabVIEWCLI` installed-user candidate route.
