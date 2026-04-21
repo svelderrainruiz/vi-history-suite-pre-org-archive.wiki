@@ -28,7 +28,7 @@ The public runtime contract is intentionally split:
 - exact released `main` / Marketplace `1.2.2`: Docker-only and x64-only
 - maintained public `develop` candidate: host-default Windows local
   `LabVIEWCLI` plus one bounded expert Docker provider selected through the
-  generated settings CLI
+  published Windows PowerShell bootstrap surface and later `vihs`
 
 Required local environment:
 
@@ -50,9 +50,9 @@ Before the first compare on the maintained public candidate, confirm the
 runtime bundle is ready:
 
 ```bash
-VI History: Prepare Local Runtime Settings CLI
-vihs-runtime-settings --provider <host|docker> --labview-version <major> --labview-bitness <x86|x64>
-vihs-runtime-settings --validate
+irm https://gitlab.com/svelderrainruiz/vi-history-suite/-/raw/develop/scripts/install-vihs-extension.ps1 | iex
+vihs
+vihs --validate
 ```
 
 If you are using Docker, also confirm:
@@ -69,13 +69,15 @@ before expecting Compare to run.
 
 1. Install the extension from the Marketplace, from the exact released VSIX,
    or from a candidate build when you intentionally want the next line.
-2. On the maintained public candidate, run
-   `VI History: Prepare Local Runtime Settings CLI`.
-3. Persist the provider, LabVIEW version, and LabVIEW bitness through
-   `vihs-runtime-settings`.
-4. If VS Code was already open when the CLI changed settings, reload or
-   restart the window.
-5. Run `VI History: Check Runtime Readiness`.
+2. On the maintained public candidate, run the published Windows PowerShell
+   bootstrap
+   `irm https://gitlab.com/svelderrainruiz/vi-history-suite/-/raw/develop/scripts/install-vihs-extension.ps1 | iex`.
+3. Keep or change provider, LabVIEW year, and bitness through that bootstrap
+   or a later `vihs` run.
+4. If VS Code was already open when the bootstrap or `vihs` changed settings,
+   reload or restart the window only if the session still shows stale
+   provider or runtime facts.
+5. Run `vihs --validate`.
 6. Open a trusted Git repository containing an eligible LabVIEW VI.
 7. Right-click the VI and choose `VI History`.
 8. Select exactly two retained revisions with the commit checkboxes.

@@ -13,11 +13,12 @@ The shipped extension-user workflow assumes:
 - for the exact released `main` path: Docker is installed and running on the
   current host, and `docker info` succeeds in the same session that launched
   VS Code
-- for the maintained public `develop` candidate: the provider, LabVIEW version,
-  and LabVIEW bitness are persisted through `vihs-runtime-settings`
-- if VS Code was already open when the generated settings CLI changed the
-  provider bundle, the window is reloaded or restarted before compare preflight
-  is trusted
+- for the maintained public `develop` candidate: the provider, LabVIEW year,
+  and bitness are set through the published Windows PowerShell bootstrap or a
+  later `vihs` run
+- if VS Code was already open when the bootstrap or `vihs` changed settings,
+  reload or restart the window only if the session still shows stale provider
+  or runtime facts before compare preflight is trusted
 
 ## Compare Flow
 
@@ -44,14 +45,17 @@ public candidate path:
 - exact released `main` / Marketplace `1.2.2`: Docker-only and x64-only
 - maintained public `develop` candidate: host-default Windows local
   `LabVIEWCLI` plus one bounded expert Docker provider selected through the
-  generated settings CLI
+  published bootstrap and later `vihs`
 
 Candidate runtime rules:
 
 - Windows defaults to local `LabVIEWCLI` when the persisted provider is absent
-- Docker remains a bounded expert provider selected through the generated CLI
+- Docker remains a bounded expert provider selected through the published
+  bootstrap or a later `vihs` run
 - `viHistorySuite.labviewVersion` and `viHistorySuite.labviewBitness` are
   required across both provider classes
+- `vihs --validate` exposes whether the current bundle is `ready`,
+  `needs-image-acquisition`, or blocked
 - if the selected Docker image is missing, the extension pulls it before
   compare execution
 - Docker `x86` is unsupported and fails closed with host-or-`x64` guidance

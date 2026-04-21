@@ -141,10 +141,11 @@ Then:
 
 1. Right-click the VI.
 2. Choose `VI History`.
-3. In the `VI History` panel, select one commit checkbox.
-4. Select a second distinct commit checkbox.
-
-The second checkbox selection triggers comparison generation automatically.
+3. In the `VI History` panel, select exactly two retained revisions with the
+   commit checkboxes.
+4. Review the explicit compare preflight section for the exact selected/base
+   pair.
+5. Choose `Compare`.
 
 ## What To Expect
 

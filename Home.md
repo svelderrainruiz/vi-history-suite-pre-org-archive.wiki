@@ -21,32 +21,30 @@ split:
 - exact released `main` and Marketplace `1.2.2`: Docker-only and x64-only
 - maintained public `develop` candidate: host-default Windows local
   `LabVIEWCLI` plus one bounded expert Docker provider selected through the
-  generated settings CLI
+  published Windows PowerShell bootstrap surface and later `vihs`
 
 Maintained public candidate workflow on `develop`:
 
-1. run `VI History: Prepare Local Runtime Settings CLI`
-2. persist the provider, LabVIEW version, and LabVIEW bitness through
-   `vihs-runtime-settings --provider <host|docker> --labview-version <major> --labview-bitness <x86|x64>`
-3. if VS Code was already open when the CLI updated settings, reload or restart
-   the window
-4. run `VI History: Check Runtime Readiness`
-5. open a trusted Git repository containing an eligible LabVIEW VI
-6. run `VI History`
-7. select exactly two retained revisions with the commit checkboxes
-8. review the explicit compare preflight section, then choose `Compare`
-9. review the generated comparison report or the retained blocked/runtime facts
+1. run
+   `irm https://gitlab.com/svelderrainruiz/vi-history-suite/-/raw/develop/scripts/install-vihs-extension.ps1 | iex`
+2. keep or change provider, LabVIEW year, and bitness through that bootstrap or
+   a later `vihs` run
+3. run `vihs --validate`
+4. open a trusted Git repository containing an eligible LabVIEW VI
+5. run `VI History`
+6. select exactly two retained revisions with the commit checkboxes
+7. review the explicit compare preflight section, then choose `Compare`
+8. review the generated comparison report or the retained blocked/runtime facts
 
 ## Installed Runtime Model
 
 - Windows defaults to local `LabVIEWCLI` when the persisted provider is absent
 - Docker remains a bounded expert provider selected through the generated
-  settings CLI instead of a panel-side picker
+  settings bootstrap or a later `vihs` run instead of a panel-side picker
 - `viHistorySuite.labviewVersion` and `viHistorySuite.labviewBitness` are
   required across both provider classes
-- `VI History: Check Runtime Readiness` and `vihs-runtime-settings --validate`
-  expose whether the current bundle is `ready`, `needs-image-acquisition`, or
-  blocked
+- `vihs --validate` exposes whether the current bundle is `ready`,
+  `needs-image-acquisition`, or blocked
 - if Docker is selected, the extension derives the governed Windows or Linux
   image family from the current Docker engine and fails closed on unsupported
   `x86`
