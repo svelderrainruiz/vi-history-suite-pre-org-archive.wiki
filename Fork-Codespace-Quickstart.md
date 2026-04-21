@@ -99,12 +99,12 @@ resource/plugins/lv_icon.vi
 14. Right-click `lv_icon.vi` and choose `VI History`.
 15. In the VI History panel, select one commit checkbox.
 16. Select a second distinct commit checkbox.
-
-The second checkbox selection triggers comparison generation automatically.
-
-17. Wait for first-use Docker image acquisition if the governed Linux image is
+17. Review the explicit compare preflight section for the exact selected/base
+    pair.
+18. Choose `Compare`.
+19. Wait for first-use Docker image acquisition if the governed Linux image is
     not already present in the Codespace session.
-18. Review the generated comparison report.
+20. Review the generated comparison report.
 
 ## What To Expect
 
@@ -112,6 +112,8 @@ The second checkbox selection triggers comparison generation automatically.
 - the first compare may take longer if the Docker image must be pulled
 - the port `6010` dialog is expected in Codespaces; it is how the extension
   development host is opened in your browser
+- compare does not auto-run when the second distinct checkbox is selected;
+  review preflight and choose `Compare`
 - the compare view should lead with selected/base commit facts before deeper
   runtime diagnostics
 
